@@ -7,11 +7,10 @@ import { Section } from "./section";
 export function Contact({
   settings,
   profileSlug,
-  tinted,
 }: {
   settings: SiteSettings;
   profileSlug: string;
-  tinted: boolean;
+  tinted?: boolean; // not used: Contact always sits in the green band
 }) {
   // Optional links from Admin > Site settings: "Book a call", then one
   // "Hire me on ..." button per hiring platform, in the order set there
@@ -32,16 +31,18 @@ export function Contact({
       eyebrow="Contact"
       title="Let's work together"
       intro="Tell me a little about what you need, and I'll get back to you."
-      tinted={tinted}
+      band
     >
-      <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
-        <Reveal>
+      {/* In the deep green band: the ways to reach him on the left, the form
+          on a white card on the right (on phones, the form comes first) */}
+      <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16">
+        <Reveal className="paper md:order-2">
           <ContactForm profileSlug={profileSlug} />
         </Reveal>
 
         <Reveal delay={100} className="space-y-6">
           <p className="flex items-center gap-3 text-sm">
-            <Clock className="size-5 text-primary" aria-hidden />
+            <Clock className="size-5 text-accent-text" aria-hidden />
             {settings.reply_time_text}
           </p>
           {platforms.length > 0 && (
@@ -56,7 +57,7 @@ export function Contact({
                       rel="noopener noreferrer"
                       className="group flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md hover:shadow-primary/10"
                     >
-                      <Icon className="size-4 text-primary" aria-hidden />
+                      <Icon className="size-4 text-accent-text" aria-hidden />
                       <span className="flex-1">{label}</span>
                       <ExternalLink
                         className="size-3.5 text-muted transition-transform group-hover:translate-x-0.5"

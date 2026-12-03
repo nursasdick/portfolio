@@ -4,13 +4,13 @@ import {
   getHomeSections,
   getProfilePosts,
   getSettings,
+  mergeCredentials,
 } from "@/lib/content";
 import { type FocusProfile, promoVideoFor, settingsForProfile } from "@/lib/types";
 import { About } from "./about";
 import { BlogPreview } from "./blog/blog-preview";
-import { Certifications } from "./certifications";
 import { Contact } from "./contact";
-import { Education } from "./education";
+import { Credentials } from "./credentials";
 import { Experience } from "./experience";
 import { Faq } from "./faq";
 import { Hero } from "./hero";
@@ -24,7 +24,7 @@ import { whatsappLink } from "./whatsapp-button";
 // Shared by "/" and "/for/[profile]": renders the hero, then the other
 // sections in the order the profile chose.
 export async function HomePage({ profile, mainPage = false }: { profile: FocusProfile; mainPage?: boolean }) {
-  const [sharedSettings, content, sections, posts, blog] = await Promise.all([
+  const [sharedSettings, content, allSections, posts, blog] = await Promise.all([
     getSettings(),
     getHomeContent(profile),
     getHomeSections(profile), // empty sections are dropped, so the tinted backgrounds still alternate
@@ -36,12 +36,17 @@ export async function HomePage({ profile, mainPage = false }: { profile: FocusPr
   // The promo video shows only on the profile's own page (/for/...), when one is
   // uploaded and switched on. Without it, the page looks exactly as before.
   const promo = promoVideoFor(profile, mainPage);
+  // Education and Certificates show together as one "Credentials" section
+  const sections = mergeCredentials(allSections);
+  // The hero's row of main services: the first 3 that are open for work
+  const topServices = content.services.filter((s) => s.status === "active").slice(0, 3);
 
   return (
     <>
       <Hero
         settings={settings}
         profile={profile}
+        services={topServices}
         promo={
           promo
             ? {
@@ -77,9 +82,15 @@ export async function HomePage({ profile, mainPage = false }: { profile: FocusPr
           case "skills":
             return <Skills key={key} items={content.skills} tinted={tinted} />;
           case "education":
-            return <Education key={key} items={content.education} tinted={tinted} />;
           case "certifications":
-            return <Certifications key={key} items={content.certificates} tinted={tinted} />;
+            return (
+              <Credentials
+                key={key}
+                education={allSections.includes("education") ? content.education : []}
+                certificates={allSections.includes("certifications") ? content.certificates : []}
+                tinted={tinted}
+              />
+            );
           case "testimonials":
             return <Testimonials key={key} items={content.testimonials} tinted={tinted} />;
           case "faq":

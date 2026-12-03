@@ -181,13 +181,26 @@ export async function getHomeSections(profile: FocusProfile): Promise<SectionKey
 }
 
 /**
+ * Education and Certificates show as one "Credentials" section, at the place
+ * of whichever comes first; it keeps the "education" key (its anchor).
+ */
+export function mergeCredentials(keys: SectionKey[]): SectionKey[] {
+  const first = keys.findIndex((k) => k === "education" || k === "certifications");
+  if (first === -1) return keys;
+  return keys.flatMap((k, i) => {
+    if (k !== "education" && k !== "certifications") return [k];
+    return i === first ? ["education" as const] : [];
+  });
+}
+
+/**
  * Nav links for the header: the default profile's sections (used on "/" and
  * pages like a project), plus each profile's own for "/for/[slug]".
  */
 export async function getNavSections() {
   const profiles = await getPublicProfiles();
   const defaultProfile = await getProfile();
-  const navFor = (p: FocusProfile) => getHomeSections(p);
+  const navFor = async (p: FocusProfile) => mergeCredentials(await getHomeSections(p));
   const entries = await Promise.all(profiles.map(async (p) => [p.slug, await navFor(p)] as const));
   return {
     main: defaultProfile ? await navFor(defaultProfile) : [],

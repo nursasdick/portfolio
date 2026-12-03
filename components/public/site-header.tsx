@@ -16,8 +16,8 @@ const NAV_LABELS: Record<SectionKey, string> = {
   samples: "Samples",
   projects: "Projects",
   skills: "Skills",
-  education: "Education",
-  certifications: "Certificates",
+  education: "Credentials", // Education + Certificates, shown together
+  certifications: "Credentials",
   testimonials: "Reviews",
   faq: "FAQ",
   blog: "Blog",

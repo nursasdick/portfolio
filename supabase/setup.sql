@@ -1285,7 +1285,13 @@ insert into public.skills (name, skill_group, show_for, sort_order) values
   ('Google Docs', 'technical', '{}', 7),
   ('Gmail', 'technical', '{}', 8);
 
--- Check: 2 profiles, 10 services (2 hidden), 8 skills
+-- His teaching license, first under Credentials (add the license number,
+-- dates and a watermarked picture later in Admin > Certificates)
+insert into public.certificates (title, issuer, sort_order) values
+  ('Licensed Professional Teacher (LPT)', 'Professional Regulation Commission (PRC)', 1);
+
+-- Check: 2 profiles, 10 services (2 hidden), 8 skills, 1 certificate
 select (select count(*) from public.focus_profiles) as profiles,
        (select count(*) from public.services) as services,
-       (select count(*) from public.skills) as skills;
+       (select count(*) from public.skills) as skills,
+       (select count(*) from public.certificates) as certificates;

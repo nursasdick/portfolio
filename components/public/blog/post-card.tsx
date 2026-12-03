@@ -70,10 +70,12 @@ export function PostCard({
   post,
   from,
   headingLevel = 3,
+  large = false,
 }: {
   post: PostSummary;
   from: string | null;
   headingLevel?: 2 | 3;
+  large?: boolean; // bigger title and text (the lead post on a homepage)
 }) {
   const H = headingLevel === 2 ? "h2" : "h3";
   return (
@@ -85,8 +87,14 @@ export function PostCard({
             {post.category}
           </p>
         )}
-        <H className="mt-2 text-lg font-semibold text-balance">{post.title}</H>
-        {post.excerpt && <p className="mt-2 text-sm text-muted">{post.excerpt}</p>}
+        <H
+          className={`mt-2 font-semibold text-balance ${large ? "text-2xl font-bold sm:text-[1.75rem] sm:leading-snug" : "text-lg"}`}
+        >
+          {post.title}
+        </H>
+        {post.excerpt && (
+          <p className={`mt-2 text-muted ${large ? "leading-relaxed" : "text-sm"}`}>{post.excerpt}</p>
+        )}
         <div className="mt-auto pt-4">
           <Meta post={post} />
         </div>
@@ -114,6 +122,26 @@ export function FeaturedPostCard({ post, from }: { post: PostSummary; from: stri
           <Meta post={post} />
         </div>
         <span className="mt-6 text-sm font-semibold text-primary-dark">Read the article →</span>
+      </div>
+    </Link>
+  );
+}
+
+/** A compact row for a list beside a big card: small cover, category, title, date. */
+export function PostRow({ post, from }: { post: PostSummary; from: string | null }) {
+  return (
+    <Link href={postHref(post.slug, from)} className="group flex items-start gap-4 py-5">
+      <Cover post={post} className="aspect-4/3 w-28 shrink-0 rounded-lg sm:w-32" sizes="128px" />
+      <div className="min-w-0">
+        {post.category && (
+          <p className="font-sans text-xs font-semibold tracking-[0.2em] text-accent-text uppercase">
+            {post.category}
+          </p>
+        )}
+        <h3 className="mt-1 font-bold text-balance underline-offset-4 group-hover:underline">{post.title}</h3>
+        <div className="mt-2">
+          <Meta post={post} />
+        </div>
       </div>
     </Link>
   );

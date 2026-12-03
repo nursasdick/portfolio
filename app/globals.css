@@ -8,7 +8,8 @@
  * Every text pair was checked for WCAG AA contrast (4.5:1 for normal text,
  * 3:1 for large text). Ratios are noted next to each value.
  */
-:root {
+:root,
+.band .paper {
   --background: #fbf8f3; /* warm off-white */
   --foreground: #1b2421; /* 15.01:1 on background */
   --muted: #5a6661; /* secondary text: 5.65:1 on background, 5.33:1 on tint, 5.99:1 on surface */
@@ -24,7 +25,8 @@
   --accent-text: #b23f19; /* small orange text: 5.48:1 on background, 5.17:1 on tint */
 }
 
-.dark {
+.dark,
+.dark .band .paper {
   --background: #101a17; /* deep green-black */
   --foreground: #edf1ee; /* 15.58:1 */
   --muted: #a4b2ac; /* 8.07:1 on background, 7.21:1 on surface, 6.87:1 on tint */
@@ -67,6 +69,12 @@
   --primary-dark: #f39470; /* 5.88:1 on cards */
   --primary-tint: #123530;
   --accent-text: #f39470;
+}
+
+/* Inside the band, `.paper` switches back to the page colors, so a white card
+   (the Contact form) looks the same as anywhere else on the page */
+.band .paper {
+  color: var(--foreground);
 }
 
 /* Expose the variables above as Tailwind classes: bg-primary, text-muted, border-border, etc. */

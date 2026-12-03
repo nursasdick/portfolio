@@ -10,7 +10,7 @@ async function currentYear() {
 export async function SiteFooter({ settings }: { settings: SiteSettings }) {
   const year = await currentYear();
   return (
-    <footer className="band">
+    <footer className="band border-t border-border">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>
           <span className="font-serif text-lg font-bold text-foreground">
