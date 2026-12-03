@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
 }
 
 const shareClass =
-  "inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-semibold transition hover:border-primary hover:bg-primary-tint";
+  "inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold transition hover:border-primary hover:bg-primary-tint";
 
 export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
@@ -133,7 +133,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
 
       <header className="mt-8">
         {post.category && (
-          <p className="font-mono text-xs font-medium tracking-widest text-primary-dark uppercase">
+          <p className="font-sans text-xs font-semibold tracking-[0.2em] text-accent-text uppercase">
             {post.category}
           </p>
         )}
@@ -159,7 +159,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
       </header>
 
       {post.cover_url && (
-        <div className="relative mt-8 aspect-video overflow-hidden rounded-2xl border border-border bg-primary-tint">
+        <div className="relative mt-8 aspect-video overflow-hidden rounded-xl border border-border bg-primary-tint">
           {/* Resized when uploaded, so served as-is (no image optimization) */}
           <Image
             unoptimized
@@ -177,11 +177,11 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
       {toc.length >= 4 && (
         <nav
           aria-labelledby="toc-title"
-          className="mt-10 max-w-[68ch] rounded-2xl border border-border bg-surface p-5"
+          className="mt-10 max-w-[68ch] rounded-xl border border-border bg-surface p-5"
         >
           <h2
             id="toc-title"
-            className="font-mono text-xs font-medium tracking-widest text-primary-dark uppercase"
+            className="font-sans text-xs font-semibold tracking-[0.2em] text-accent-text uppercase"
           >
             In this article
           </h2>
@@ -204,7 +204,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
       {/* Call to action */}
       <aside
         aria-labelledby="cta-title"
-        className="mt-14 max-w-[68ch] rounded-2xl border border-primary bg-primary-tint p-6 sm:p-8"
+        className="mt-14 max-w-[68ch] rounded-xl border border-primary bg-primary-tint p-6 sm:p-8"
       >
         <h2 id="cta-title" className="text-2xl font-bold tracking-tight">
           Need help with this in your business?
@@ -216,7 +216,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
               href={whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/40"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/40"
             >
               <MessageCircle className="size-4" aria-hidden /> Message me on WhatsApp
             </a>
@@ -225,7 +225,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             <PortfolioLink
               profiles={targets}
               fallback={fallback}
-              className="inline-flex items-center gap-2 rounded-lg border border-primary px-5 py-3 font-semibold text-primary-dark transition hover:-translate-y-0.5 hover:bg-surface"
+              className="inline-flex items-center gap-2 rounded-full border border-primary px-5 py-3 font-semibold text-primary-dark transition hover:-translate-y-0.5 hover:bg-surface"
             >
               See my portfolio <ArrowRight className="size-4" aria-hidden />
             </PortfolioLink>

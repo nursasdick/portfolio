@@ -12,11 +12,10 @@ import { Section } from "./section";
 export function Services({
   categories,
   services,
-  tinted,
 }: {
   categories: ServiceCategory[];
   services: Service[];
-  tinted: boolean;
+  tinted?: boolean; // not used: Services is always the deep green band
 }) {
   const [selected, setSelected] = useState<string>("all");
 
@@ -28,7 +27,7 @@ export function Services({
       eyebrow="Services"
       title="How I can help"
       intro="Pick a category to see what's included."
-      tinted={tinted}
+      band
     >
       <div role="group" aria-label="Filter services" className="flex flex-wrap gap-2">
         <FilterChip active={selected === "all"} onClick={() => setSelected("all")}>
@@ -48,8 +47,8 @@ export function Services({
           return (
             <div key={category.id}>
               <div className="flex flex-wrap items-center gap-3">
-                <Icon name={category.icon} className="size-5 text-primary" />
-                <h3 className="text-lg font-semibold">{category.name}</h3>
+                <Icon name={category.icon} className="size-5 text-accent-text" />
+                <h3 className="text-xl font-semibold">{category.name}</h3>
                 {category.status === "coming_soon" && <ComingSoonBadge />}
               </div>
               <p className="mt-1 text-sm text-muted">{category.description}</p>
@@ -63,17 +62,27 @@ export function Services({
                       className="stagger-child"
                       style={{ "--i": i } as React.CSSProperties}
                     >
-                      <div className="group h-full rounded-2xl border border-border bg-surface p-5 transition hover:-translate-y-1 hover:border-primary hover:shadow-lg hover:shadow-primary/10">
+                      <div className="group relative h-full overflow-hidden rounded-xl border border-border bg-surface p-6 transition hover:-translate-y-1 hover:border-accent">
+                        {/* Ember bar that grows along the top on hover */}
+                        <span
+                          aria-hidden
+                          className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100"
+                        />
                         <div className="flex items-start justify-between gap-3">
-                          <span className="inline-flex size-10 items-center justify-center rounded-xl bg-primary-tint text-primary-dark transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                          <span className="inline-flex size-11 items-center justify-center rounded-full border border-border text-accent-text transition-colors group-hover:border-accent">
                             <Icon name={service.icon} className="size-5" />
                           </span>
-                          {(service.status === "coming_soon" || category.status === "coming_soon") && (
-                            <ComingSoonBadge />
-                          )}
+                          <span className="font-mono text-sm text-muted" aria-hidden>
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
                         </div>
-                        <h4 className="mt-4 font-semibold">{service.title}</h4>
-                        <p className="mt-1 text-sm text-muted">{service.description}</p>
+                        <h4 className="mt-5 font-serif text-lg font-semibold">{service.title}</h4>
+                        <p className="mt-1.5 text-sm leading-relaxed text-muted">{service.description}</p>
+                        {(service.status === "coming_soon" || category.status === "coming_soon") && (
+                          <div className="mt-3">
+                            <ComingSoonBadge />
+                          </div>
+                        )}
                       </div>
                     </li>
                   ))}

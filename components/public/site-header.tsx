@@ -63,8 +63,14 @@ export function SiteHeader({
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href={onHomepage ? pathname : base} className="font-bold tracking-tight whitespace-nowrap">
+        <Link
+          href={onHomepage ? pathname : base}
+          className="font-serif text-xl font-bold tracking-tight whitespace-nowrap"
+        >
           {name}
+          <span className="text-accent" aria-hidden>
+            .
+          </span>
         </Link>
 
         <nav aria-label="Main" className={wide ? "hidden xl:block" : "hidden lg:block"}>
@@ -73,7 +79,7 @@ export function SiteHeader({
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className={`rounded-md py-2 text-sm whitespace-nowrap text-muted transition-colors hover:bg-primary-tint hover:text-foreground ${tight ? "px-2" : "px-3"}`}
+                  className={`relative py-2 text-sm font-medium whitespace-nowrap text-muted transition-colors after:absolute after:inset-x-2 after:bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform hover:text-foreground hover:after:scale-x-100 ${tight ? "px-2" : "px-3"}`}
                 >
                   {item.label}
                 </a>
@@ -87,7 +93,7 @@ export function SiteHeader({
           <a
             href={base + "#contact"}
             data-hire-me
-            className="hidden rounded-lg bg-primary px-4 py-2 text-sm font-semibold whitespace-nowrap text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/40 sm:inline-flex"
+            className="hidden rounded-full bg-primary px-5 py-2 text-sm font-semibold whitespace-nowrap text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/30 sm:inline-flex"
           >
             Hire me
           </a>

@@ -5,7 +5,7 @@ import { Section } from "./section";
 
 const CATEGORY_LABELS: Record<ExperienceCategory, string> = {
   va: "Virtual assistance",
-  engineering: "Engineering",
+  engineering: "Teaching & education", // stored as "engineering" in the database
   business: "Business",
 };
 
@@ -22,32 +22,30 @@ export function Experience({ items, tinted }: { items: ExperienceItem[]; tinted:
 
   return (
     <Section id="experience" eyebrow="Experience" title="Where I've worked" tinted={tinted}>
-      {/* Vertical timeline: a line on the left with a dot per entry */}
-      <ol className="relative ml-2 space-y-10 pl-8">
-        {/* Gray base line, with a brand-color line that "draws" down over it as
-            you scroll (globals.css .timeline-draw; just gray if unsupported) */}
-        <span aria-hidden className="absolute inset-y-0 left-0 w-0.5 bg-border" />
-        <span aria-hidden className="timeline-draw absolute inset-y-0 left-0 w-0.5 bg-primary" />
+      {/* Résumé-style rows: dates on the left, the job on the right, thin lines between */}
+      <ol className="divide-y divide-border border-y border-border">
         {items.map((item, i) => (
-          <li key={item.id} className="relative">
-            <span
-              className="absolute top-1.5 -left-9.75 size-4 rounded-full border-4 border-background bg-primary"
-              aria-hidden
-            />
-            <Reveal delay={Math.min(i, 3) * 80}>
-              <p className="font-mono text-xs text-muted">
-                {formatMonth(item.start_date)} – {item.end_date ? formatMonth(item.end_date) : "Present"}
-                <span className="mx-2" aria-hidden>
-                  ·
-                </span>
-                {CATEGORY_LABELS[item.category]}
-              </p>
-              <h3 className="mt-1 text-lg font-semibold">{item.role}</h3>
-              <p className="font-medium text-primary-dark">{item.organization}</p>
-              <p className="mt-2 max-w-2xl text-muted">{item.description}</p>
-              {experienceProof(item).length > 0 && (
-                <ProofViewer items={experienceProof(item)} title={`${item.role}, ${item.organization}`} />
-              )}
+          <li key={item.id}>
+            <Reveal
+              delay={Math.min(i, 3) * 80}
+              className="grid gap-3 py-8 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-10"
+            >
+              <div>
+                <p className="font-mono text-sm text-accent-text">
+                  {formatMonth(item.start_date)} – {item.end_date ? formatMonth(item.end_date) : "Present"}
+                </p>
+                <p className="mt-1 text-xs font-semibold tracking-[0.15em] text-muted uppercase">
+                  {CATEGORY_LABELS[item.category]}
+                </p>
+              </div>
+              <div>
+                <h3 className="text-xl font-bold">{item.role}</h3>
+                <p className="mt-0.5 font-medium text-primary-dark">{item.organization}</p>
+                <p className="mt-3 max-w-2xl leading-relaxed text-muted">{item.description}</p>
+                {experienceProof(item).length > 0 && (
+                  <ProofViewer items={experienceProof(item)} title={`${item.role}, ${item.organization}`} />
+                )}
+              </div>
             </Reveal>
           </li>
         ))}

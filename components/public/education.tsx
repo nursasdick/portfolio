@@ -19,7 +19,7 @@ export function Education({ items, tinted }: { items: EducationItem[]; tinted: b
           return (
             <li key={item.id}>
               <Reveal delay={(i % 2) * 120} className="h-full">
-                <div className="flex h-full gap-4 rounded-2xl border border-border bg-surface p-6">
+                <div className="flex h-full gap-4 rounded-xl border border-border bg-surface p-6">
                   <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-tint text-primary-dark">
                     <GraduationCap className="size-6" aria-hidden />
                   </span>

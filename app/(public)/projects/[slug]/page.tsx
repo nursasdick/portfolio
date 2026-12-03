@@ -51,7 +51,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         sizes="(min-width: 896px) 848px, 100vw"
         priority
         placeholderLabel="Cover image"
-        className="mt-10 aspect-video rounded-3xl border border-border"
+        className="mt-10 aspect-video rounded-2xl border border-border"
       />
 
       <div className="mt-10 grid gap-10 md:grid-cols-[2fr_1fr]">
@@ -59,7 +59,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
         {project.tech_stack.length > 0 && (
           <aside>
-            <h2 className="font-mono text-xs font-medium tracking-widest text-primary-dark uppercase">
+            <h2 className="font-sans text-xs font-semibold tracking-[0.2em] text-accent-text uppercase">
               Tech stack
             </h2>
             <ul className="mt-3 flex flex-wrap gap-2">
@@ -85,7 +85,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                   src={url}
                   alt={`${project.title} screenshot ${i + 1}`}
                   sizes="(min-width: 640px) 420px, 100vw"
-                  className="aspect-video rounded-2xl border border-border"
+                  className="aspect-video rounded-xl border border-border"
                 />
               </li>
             ))}
@@ -102,7 +102,7 @@ function ExternalButton({ href, children }: { href: string; children: React.Reac
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-semibold transition hover:bg-primary-tint"
+      className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-semibold transition hover:bg-primary-tint"
     >
       {children} <ExternalLink className="size-4" aria-hidden />
     </a>

@@ -36,7 +36,7 @@ export function About({
               sizes="(min-width: 1024px) 224px, (min-width: 768px) 208px, 320px"
               variant="photo"
               placeholderLabel="Your photo"
-              className="aspect-3/4 rounded-3xl border border-border"
+              className="aspect-3/4 rounded-2xl border border-border"
             />
           </Reveal>
         )}
@@ -47,7 +47,7 @@ export function About({
         </Reveal>
         <div className={`space-y-5 ${withPhoto ? "md:col-start-2 lg:col-start-3" : ""}`}>
           <Reveal delay={100}>
-            <ul className="space-y-3 rounded-2xl border border-border bg-surface p-6 text-sm">
+            <ul className="space-y-3 rounded-xl border border-border bg-surface p-6 text-sm">
               <li className="flex items-center gap-3">
                 <MapPin className="size-5 text-primary" aria-hidden />
                 Based in the Philippines (UTC+8)
@@ -64,11 +64,11 @@ export function About({
             <Reveal delay={200}>
               <section
                 aria-labelledby="values-title"
-                className="rounded-2xl border border-border bg-surface p-6"
+                className="rounded-xl border border-border bg-surface p-6"
               >
                 <h3
                   id="values-title"
-                  className="font-mono text-xs font-medium tracking-widest text-primary-dark uppercase"
+                  className="font-sans text-xs font-semibold tracking-[0.2em] text-accent-text uppercase"
                 >
                   How I work
                 </h3>

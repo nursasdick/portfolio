@@ -23,7 +23,7 @@ export function TestimonialForm({
 
   if (state.status === "success") {
     return (
-      <div role="status" className="rounded-2xl border border-primary bg-primary-tint p-8 text-center">
+      <div role="status" className="rounded-xl border border-primary bg-primary-tint p-8 text-center">
         <CircleCheck className="mx-auto size-10 text-primary" aria-hidden />
         <p className="mt-3 text-xl font-semibold">Thank you!</p>
         <p className="mt-2 text-muted">
@@ -34,7 +34,7 @@ export function TestimonialForm({
   }
 
   return (
-    <form action={formAction} className="space-y-5 rounded-2xl border border-border bg-surface p-6 sm:p-8">
+    <form action={formAction} className="space-y-5 rounded-xl border border-border bg-surface p-6 sm:p-8">
       <input type="hidden" name="token" value={token} />
 
       <div className="grid gap-5 sm:grid-cols-2">
@@ -104,7 +104,7 @@ export function TestimonialForm({
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/40 disabled:translate-y-0 disabled:opacity-70"
+        className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/40 disabled:translate-y-0 disabled:opacity-70"
       >
         {pending ? (
           <>

@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarDays, Download, PlayCircle } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock, Download, MapPin, PlayCircle } from "lucide-react";
 import type { AvailabilityStatus, FocusProfile, PromoVideo as Promo, SiteSettings } from "@/lib/types";
 import { LocalTime } from "./local-time";
 import { PromoVideo } from "./promo-video";
@@ -10,6 +10,9 @@ const STATUS_DOT: Record<AvailabilityStatus, string> = {
   booked: "bg-slate-400",
 };
 
+// The hero: text on the left; on the right, a tall deep-green panel holding the
+// photo (or the promo video), with an ember ring and a small card that says
+// where he's based and how fast he replies.
 export function Hero({
   settings,
   profile,
@@ -24,20 +27,14 @@ export function Hero({
   const status = settings.availability_status ?? "available";
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
-      {/* Soft brand-color glows drifting slowly behind the hero (decoration only) */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-24 right-[-10%] size-112 animate-drift rounded-full bg-primary/15 blur-3xl dark:bg-primary/10" />
-        <div className="absolute bottom-[-30%] left-[-15%] size-96 animate-drift-slow rounded-full bg-primary/10 blur-3xl dark:bg-primary/[0.07]" />
-      </div>
-
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 md:grid-cols-[1.3fr_1fr]">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 py-14 sm:px-6 sm:py-20 md:grid-cols-[1.15fr_1fr] lg:gap-20">
         {/* Entrance: each part slides up one after another on page load (pure CSS,
             see .hero-in in globals.css, so it starts before any JavaScript runs).
             --i is each part's place in line. */}
         <div>
           <span
             style={{ "--i": 0 } as React.CSSProperties}
-            className="hero-in inline-flex items-center gap-2 rounded-full border border-primary bg-primary-tint px-3 py-1 text-sm font-medium text-primary-dark"
+            className="hero-in inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm font-medium"
           >
             {/* Status light: green and pulsing when available, amber when limited,
                 gray when booked (set in Admin > Site settings) */}
@@ -50,31 +47,29 @@ export function Hero({
             {settings.availability_text}
           </span>
 
-          <p
-            style={{ "--i": 1 } as React.CSSProperties}
-            className="hero-in mt-6 font-mono text-sm text-muted"
-          >
-            {settings.name} · {profile.label}
+          <p style={{ "--i": 1 } as React.CSSProperties} className="hero-in mt-7 font-serif text-xl">
+            Hi, I&apos;m {settings.name}
+            <span className="text-accent-text"> · {profile.label}</span>
           </p>
           <h1
             id="hero-title"
             style={{ "--i": 2 } as React.CSSProperties}
-            className="hero-in hero-in-text mt-2 text-4xl font-bold tracking-tight text-balance sm:text-5xl"
+            className="hero-in hero-in-text mt-3 text-4xl leading-[1.1] font-bold tracking-tight text-balance sm:text-5xl lg:text-[3.5rem]"
           >
             {profile.headline}
           </h1>
           <p
             style={{ "--i": 3 } as React.CSSProperties}
-            className="hero-in hero-in-text mt-5 max-w-xl text-lg text-pretty text-muted"
+            className="hero-in hero-in-text mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted"
           >
             {profile.pitch}
           </p>
 
-          <div style={{ "--i": 4 } as React.CSSProperties} className="hero-in mt-8 flex flex-wrap gap-3">
+          <div style={{ "--i": 4 } as React.CSSProperties} className="hero-in mt-9 flex flex-wrap gap-3">
             <a
               href="#contact"
               data-hire-me
-              className="group inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/40"
+              className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/30"
             >
               Hire me{" "}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
@@ -84,7 +79,7 @@ export function Hero({
                 href={settings.booking_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-primary px-5 py-3 font-semibold text-primary-dark transition hover:-translate-y-0.5 hover:bg-primary-tint"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-primary px-6 py-2.5 font-semibold text-primary-dark transition hover:-translate-y-0.5 hover:bg-primary-tint"
               >
                 <CalendarDays className="size-4" aria-hidden /> Book a call
               </a>
@@ -95,20 +90,20 @@ export function Hero({
                 href={`/resume/${profile.slug}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-3 font-semibold transition hover:bg-primary-tint"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-border px-6 py-2.5 font-semibold transition hover:border-primary"
               >
                 <Download className="size-4" aria-hidden /> Download résumé
               </a>
             ) : (
               // No résumé uploaded for this profile yet
-              <span className="inline-flex cursor-not-allowed items-center gap-2 rounded-lg border border-dashed border-border px-5 py-3 font-semibold text-muted">
+              <span className="inline-flex cursor-not-allowed items-center gap-2 rounded-full border-2 border-dashed border-border px-6 py-2.5 font-semibold text-muted">
                 <Download className="size-4" aria-hidden /> Résumé coming soon
               </span>
             )}
             {promo && (
               <a
                 href="#intro-video"
-                className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-3 font-semibold transition hover:bg-primary-tint"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-border px-6 py-2.5 font-semibold transition hover:border-primary"
               >
                 <PlayCircle className="size-4" aria-hidden /> Watch my 30-second intro
               </a>
@@ -116,42 +111,51 @@ export function Hero({
           </div>
 
           <div style={{ "--i": 5 } as React.CSSProperties} className="hero-in">
-            <LocalTime className="mt-6" />
+            <LocalTime className="mt-7" />
           </div>
         </div>
 
         <div
           style={{ "--i": 2 } as React.CSSProperties}
-          className="hero-in hero-in-photo mx-auto w-full max-w-sm"
+          className="hero-in hero-in-photo relative mx-auto w-full max-w-sm md:max-w-none"
         >
-          {promo ? (
-            <PromoVideo
-              src={promo.url}
-              poster={promo.poster}
-              caption={promo.caption}
-              label={`${settings.name} 30-second intro video`}
-              profileId={profile.id}
-              whatsappUrl={promo.whatsappUrl}
-            />
-          ) : (
-            /* The photo floats up and down slowly once it has slid in. */
-            <div className="relative animate-float">
-              {/* Offset brand-color frame behind the photo */}
-              <div
-                className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl border-2 border-primary"
-                aria-hidden
+          {/* Ember ring peeking out behind the panel's corner (decoration) */}
+          <div
+            aria-hidden
+            className="absolute -top-7 -right-4 size-28 rounded-full border-[10px] border-accent sm:-right-7 sm:size-32"
+          />
+          {/* The deep green panel: a big rounded top-left corner, the photo inside */}
+          <div className="band relative rounded-[2rem] rounded-tl-[6rem] p-5 sm:p-7">
+            {promo ? (
+              <PromoVideo
+                src={promo.url}
+                poster={promo.poster}
+                caption={promo.caption}
+                label={`${settings.name} 30-second intro video`}
+                profileId={profile.id}
+                whatsappUrl={promo.whatsappUrl}
               />
+            ) : (
               <SiteImage
                 src={settings.photo_url}
                 alt={settings.name}
-                sizes="(min-width: 768px) 384px, 90vw"
+                sizes="(min-width: 768px) 440px, 90vw"
                 priority
                 variant="photo"
                 placeholderLabel="Your photo"
-                className="relative aspect-4/5 rounded-3xl border border-border"
+                className="aspect-4/5 rounded-[1.5rem] rounded-tl-[5rem]"
               />
-            </div>
-          )}
+            )}
+          </div>
+          {/* Where he's based and how fast he replies */}
+          <ul className="absolute -bottom-6 -left-3 space-y-1.5 rounded-xl border border-border bg-surface px-4 py-3 text-sm shadow-xl shadow-black/10 sm:-left-8">
+            <li className="flex items-center gap-2">
+              <MapPin className="size-4 text-accent-text" aria-hidden /> Based in the Philippines
+            </li>
+            <li className="flex items-center gap-2">
+              <Clock className="size-4 text-accent-text" aria-hidden /> {settings.reply_time_text}
+            </li>
+          </ul>
         </div>
       </div>
     </section>

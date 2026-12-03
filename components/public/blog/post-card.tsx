@@ -64,7 +64,7 @@ function Meta({ post }: { post: PostSummary }) {
 }
 
 const cardClass =
-  "group flex h-full overflow-hidden rounded-2xl border border-border bg-surface transition hover:-translate-y-1 hover:border-primary hover:shadow-lg hover:shadow-primary/10";
+  "group flex h-full overflow-hidden rounded-xl border border-border bg-surface transition hover:-translate-y-1 hover:border-primary hover:shadow-lg hover:shadow-primary/10";
 
 export function PostCard({
   post,
@@ -81,7 +81,7 @@ export function PostCard({
       <Cover post={post} className="aspect-video" sizes="(min-width: 768px) 50vw, 100vw" />
       <div className="flex flex-1 flex-col p-5">
         {post.category && (
-          <p className="font-mono text-xs font-medium tracking-widest text-primary-dark uppercase">
+          <p className="font-sans text-xs font-semibold tracking-[0.2em] text-accent-text uppercase">
             {post.category}
           </p>
         )}
@@ -105,7 +105,7 @@ export function FeaturedPostCard({ post, from }: { post: PostSummary; from: stri
         sizes="(min-width: 768px) 50vw, 100vw"
       />
       <div className="flex flex-1 flex-col justify-center p-6 sm:p-8 md:w-1/2">
-        <p className="font-mono text-xs font-medium tracking-widest text-primary-dark uppercase">
+        <p className="font-sans text-xs font-semibold tracking-[0.2em] text-accent-text uppercase">
           Featured{post.category ? ` · ${post.category}` : ""}
         </p>
         <h2 className="mt-3 text-2xl font-bold tracking-tight text-balance sm:text-3xl">{post.title}</h2>

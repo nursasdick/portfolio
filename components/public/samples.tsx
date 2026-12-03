@@ -12,29 +12,30 @@ export function Samples({ items, tinted }: { items: WorkSample[]; tinted: boolea
 
   return (
     <Section id="samples" eyebrow="Sample work" title="Examples of my work" tinted={tinted}>
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Wide cards: the picture on the left, the text on the right (stacked on phones) */}
+      <ul className="grid gap-6 lg:grid-cols-2">
         {items.map((sample, i) => {
           const cover = sample.items.find((item) => item.kind === "image");
           const hasVideo = sample.items.some((item) => item.kind === "video" || item.kind === "link");
           return (
             <li key={sample.id}>
               {/* Cards in the same row cascade in left to right */}
-              <Reveal delay={(i % 3) * 120} className="h-full">
+              <Reveal delay={(i % 2) * 120} className="h-full">
                 <Link
                   href={`/samples/${sample.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition hover:-translate-y-1 hover:border-primary hover:shadow-lg hover:shadow-primary/10"
+                  className="group grid h-full overflow-hidden rounded-xl border border-border bg-surface transition hover:-translate-y-1 hover:border-accent hover:shadow-lg hover:shadow-black/5 sm:grid-cols-[2fr_3fr]"
                 >
                   {cover ? (
                     <SiteImage
                       src={cover.url}
                       alt=""
-                      sizes="(min-width: 1024px) 368px, (min-width: 640px) 50vw, 100vw"
-                      className="aspect-video"
+                      sizes="(min-width: 1024px) 224px, (min-width: 640px) 40vw, 100vw"
+                      className="aspect-video sm:aspect-auto sm:h-full sm:min-h-56"
                       imageClassName="transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
                     // Samples without photos get a play icon (videos) or a document icon (PDFs)
-                    <div className="flex aspect-video items-center justify-center bg-primary-tint text-primary-dark">
+                    <div className="flex aspect-video items-center justify-center bg-primary-tint text-primary-dark sm:aspect-auto sm:min-h-56">
                       {hasVideo ? (
                         <PlayCircle
                           className="size-12 stroke-[1.5] transition-transform duration-500 group-hover:scale-110"
@@ -45,8 +46,8 @@ export function Samples({ items, tinted }: { items: WorkSample[]; tinted: boolea
                       )}
                     </div>
                   )}
-                  <div className="flex flex-1 flex-col p-5">
-                    <h3 className="font-semibold">{sample.title}</h3>
+                  <div className="flex flex-col p-6">
+                    <h3 className="text-lg leading-snug font-bold">{sample.title}</h3>
                     {sample.result && (
                       <p className="mt-2 flex gap-1.5 text-sm font-semibold text-primary-dark">
                         <TrendingUp className="mt-0.5 size-4 shrink-0" aria-hidden />

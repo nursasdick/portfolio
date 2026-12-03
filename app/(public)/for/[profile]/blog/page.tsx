@@ -1,3 +1,4 @@
+import { SectionEyebrow } from "@/components/public/section";
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -64,7 +65,7 @@ export default async function ProfileBlogPage({ params }: PageProps<"/for/[profi
       >
         <ArrowLeft className="size-4" aria-hidden /> Back to {data.profile.label}
       </Link>
-      <p className="mt-8 font-mono text-xs font-medium tracking-widest text-primary-dark uppercase">Blog</p>
+      <SectionEyebrow className="mt-8">Blog</SectionEyebrow>
       <h1 className="mt-2 text-4xl font-bold tracking-tight text-balance sm:text-5xl">From the blog</h1>
       <p className="mt-4 max-w-2xl text-lg text-pretty text-muted">
         Practical articles by {settings.name}, {data.profile.label}.

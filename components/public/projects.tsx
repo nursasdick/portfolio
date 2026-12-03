@@ -19,7 +19,7 @@ export function Projects({ items, tinted }: { items: Project[]; tinted: boolean 
         <Reveal>
           <Link
             href={`/projects/${featured.slug}`}
-            className="group grid overflow-hidden rounded-3xl border border-border bg-surface transition hover:-translate-y-1 hover:border-primary hover:shadow-xl hover:shadow-primary/10 md:grid-cols-2"
+            className="group grid overflow-hidden rounded-2xl border border-border bg-surface transition hover:-translate-y-1 hover:border-primary hover:shadow-xl hover:shadow-primary/10 md:grid-cols-2"
           >
             <SiteImage
               src={featured.cover_image}
@@ -30,7 +30,7 @@ export function Projects({ items, tinted }: { items: Project[]; tinted: boolean 
               imageClassName="transition-transform duration-500 group-hover:scale-105"
             />
             <div className="flex flex-col justify-center p-6 sm:p-10">
-              <p className="font-mono text-xs font-medium tracking-widest text-primary-dark uppercase">
+              <p className="font-sans text-xs font-semibold tracking-[0.2em] text-accent-text uppercase">
                 Featured
               </p>
               <h3 className="mt-2 text-2xl font-bold">{featured.title}</h3>
@@ -53,7 +53,7 @@ export function Projects({ items, tinted }: { items: Project[]; tinted: boolean 
               <Reveal delay={(i % 3) * 120} className="h-full">
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition hover:-translate-y-1 hover:border-primary hover:shadow-lg hover:shadow-primary/10"
+                  className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition hover:-translate-y-1 hover:border-primary hover:shadow-lg hover:shadow-primary/10"
                 >
                   <SiteImage
                     src={project.cover_image}

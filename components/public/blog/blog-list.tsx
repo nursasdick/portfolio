@@ -77,7 +77,7 @@ export function BlogList({ posts, perPage, from }: { posts: PostSummary[]; perPa
           <button
             type="button"
             onClick={() => setShown((n) => n + perPage)}
-            className="inline-flex items-center gap-2 rounded-lg border border-primary px-5 py-3 font-semibold text-primary-dark transition hover:-translate-y-0.5 hover:bg-primary-tint"
+            className="inline-flex items-center gap-2 rounded-full border border-primary px-5 py-3 font-semibold text-primary-dark transition hover:-translate-y-0.5 hover:bg-primary-tint"
           >
             Load more ({rest.length - shown} more)
           </button>

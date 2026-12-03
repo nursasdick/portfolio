@@ -117,7 +117,7 @@ export function PromoVideo({
     <figure id="intro-video" className="mx-auto w-full max-w-[360px] scroll-mt-24">
       <div
         onPointerDown={showForTouch}
-        className="group relative aspect-9/16 overflow-hidden rounded-3xl border border-border bg-slate-950 shadow-xl shadow-black/20"
+        className="group relative aspect-9/16 overflow-hidden rounded-2xl border border-border bg-slate-950 shadow-xl shadow-black/20"
       >
         <video
           ref={videoRef}
@@ -161,14 +161,14 @@ export function PromoVideo({
             <button
               type="button"
               onClick={replay}
-              className="inline-flex w-full max-w-72 items-center justify-center gap-2 rounded-lg border border-white/40 px-4 py-3 font-semibold text-white transition hover:bg-white/10"
+              className="inline-flex w-full max-w-72 items-center justify-center gap-2 rounded-full border border-white/40 px-4 py-3 font-semibold text-white transition hover:bg-white/10"
             >
               <RotateCcw className="size-4" aria-hidden /> Replay
             </button>
             <a
               href="#contact"
               data-hire-me
-              className="inline-flex w-full max-w-72 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground transition hover:shadow-lg hover:shadow-primary/40"
+              className="inline-flex w-full max-w-72 items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 font-semibold text-primary-foreground transition hover:shadow-lg hover:shadow-primary/40"
             >
               Hire me <ArrowRight className="size-4" aria-hidden />
             </a>
@@ -177,7 +177,7 @@ export function PromoVideo({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full max-w-72 items-center justify-center gap-2 rounded-lg bg-[#25d366] px-4 py-3 font-semibold text-[#0b1f12] transition hover:brightness-105"
+                className="inline-flex w-full max-w-72 items-center justify-center gap-2 rounded-full bg-[#25d366] px-4 py-3 font-semibold text-[#0b1f12] transition hover:brightness-105"
               >
                 <MessageCircle className="size-4" aria-hidden /> Message me on WhatsApp
               </a>

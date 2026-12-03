@@ -1,19 +1,26 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { DM_Mono, DM_Sans, Lora } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
-// Main font for headings and body text
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+// Body text and buttons
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
 });
 
-// Monospace font for small tech labels (skill chips, tech-stack tags)
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
+// Headings (serif)
+const lora = Lora({
+  variable: "--font-lora",
   subsets: ["latin"],
+});
+
+// Small labels (skill chips, dates, tags)
+const dmMono = DM_Mono({
+  variable: "--font-dm-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 // Site-wide defaults. Each public page sets its own title and description
@@ -27,13 +34,17 @@ export const metadata: Metadata = {
     ? { google: process.env.GOOGLE_SITE_VERIFICATION }
     : undefined,
   title: "Portfolio",
-  description: "Portfolio of a Virtual Assistant and Computer Engineering graduate from the Philippines.",
+  description: "Portfolio of a Bookkeeping, Data Entry and Admin Virtual Assistant from the Philippines.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     // suppressHydrationWarning: next-themes adds the "dark" class before React loads
-    <html lang="en" className={`${jakarta.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${lora.variable} ${dmMono.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-dvh">
         <ThemeProvider>{children}</ThemeProvider>
       </body>

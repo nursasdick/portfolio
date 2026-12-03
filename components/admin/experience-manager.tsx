@@ -13,7 +13,7 @@ import { Field, iconButtonClass, inputClass, primaryButtonClass } from "./ui";
 
 const CATEGORIES: { value: ExperienceCategory; label: string }[] = [
   { value: "va", label: "Virtual assistance" },
-  { value: "engineering", label: "Engineering" },
+  { value: "engineering", label: "Teaching & education" }, // stored as "engineering"
   { value: "business", label: "Business" },
 ];
 

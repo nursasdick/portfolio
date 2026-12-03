@@ -49,10 +49,10 @@ export default async function SamplePage({ params }: PageProps<"/samples/[slug]"
 
       <h1 className="mt-6 text-4xl font-bold tracking-tight text-balance sm:text-5xl">{sample.title}</h1>
       {sample.result && (
-        <div className="mt-6 flex max-w-3xl gap-3 rounded-2xl border border-primary/30 bg-primary-tint p-4">
+        <div className="mt-6 flex max-w-3xl gap-3 rounded-xl border border-primary/30 bg-primary-tint p-4">
           <TrendingUp className="mt-0.5 size-5 shrink-0 text-primary-dark" aria-hidden />
           <p>
-            <span className="block font-mono text-xs font-medium tracking-widest text-primary-dark uppercase">
+            <span className="block font-sans text-xs font-semibold tracking-[0.2em] text-accent-text uppercase">
               Result
             </span>
             <span className="mt-1 block text-lg font-semibold">{sample.result}</span>
@@ -83,7 +83,7 @@ export default async function SamplePage({ params }: PageProps<"/samples/[slug]"
           </h2>
           <ol className="mt-6 space-y-10">
             {sample.items.map((item, i) => (
-              // id lets other pages link straight to an item (e.g. the AI Team's "Watch demo")
+              // id lets other pages link straight to an item
               <li
                 key={item.url}
                 id={`item-${i + 1}`}
@@ -101,7 +101,7 @@ export default async function SamplePage({ params }: PageProps<"/samples/[slug]"
                   <PdfItem item={item} />
                 )}
                 <div>
-                  <p className="font-mono text-xs font-medium tracking-widest text-primary-dark uppercase">
+                  <p className="font-sans text-xs font-semibold tracking-[0.2em] text-accent-text uppercase">
                     {i + 1} of {sample.items.length}
                   </p>
                   {item.caption ? (
@@ -127,7 +127,7 @@ function PhotoItem({ item, alt }: { item: SampleItem; alt: string }) {
       href={item.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative block aspect-4/3 overflow-hidden rounded-2xl border border-border bg-primary-tint"
+      className="group relative block aspect-4/3 overflow-hidden rounded-xl border border-border bg-primary-tint"
     >
       <Image
         unoptimized={skipOptimization(item.url)}
@@ -154,7 +154,7 @@ function VideoItem({ item }: { item: SampleItem }) {
       preload="metadata"
       playsInline
       controlsList="nodownload"
-      className="aspect-video w-full rounded-2xl border border-border bg-black"
+      className="aspect-video w-full rounded-xl border border-border bg-black"
     >
       <a href={item.url}>Watch the video</a>
     </video>
@@ -171,7 +171,7 @@ function VideoLinkItem({ item, title }: { item: SampleItem; title: string }) {
       allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
       allowFullScreen
       referrerPolicy="strict-origin-when-cross-origin"
-      className="aspect-video w-full rounded-2xl border border-border bg-black"
+      className="aspect-video w-full rounded-xl border border-border bg-black"
     />
   );
 }
@@ -180,7 +180,7 @@ function VideoLinkItem({ item, title }: { item: SampleItem; title: string }) {
 // A spreadsheet (Excel or CSV) to download
 function FileItem({ item }: { item: SampleItem }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-4">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4">
       <span className="inline-flex min-w-0 items-center gap-2 text-sm font-medium">
         <FileSpreadsheet className="size-5 shrink-0 text-primary-dark" aria-hidden />
         <span className="truncate">{item.name || "Spreadsheet"}</span>
@@ -188,7 +188,7 @@ function FileItem({ item }: { item: SampleItem }) {
       <a
         href={item.url}
         download={item.name || undefined}
-        className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-semibold transition hover:bg-primary-tint"
+        className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold transition hover:bg-primary-tint"
       >
         Download spreadsheet <Download className="size-4" aria-hidden />
       </a>
@@ -198,7 +198,7 @@ function FileItem({ item }: { item: SampleItem }) {
 
 function PdfItem({ item }: { item: SampleItem }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+    <div className="overflow-hidden rounded-xl border border-border bg-surface">
       <iframe
         src={`${item.url}#view=FitH`}
         title={item.name || "PDF sample"}
@@ -214,7 +214,7 @@ function PdfItem({ item }: { item: SampleItem }) {
           href={item.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-semibold transition hover:bg-primary-tint"
+          className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold transition hover:bg-primary-tint"
         >
           Open PDF <ExternalLink className="size-4" aria-hidden />
         </a>

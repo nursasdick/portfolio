@@ -57,11 +57,11 @@ export function ProofViewer({
         }}
         // Clicking the dimmed background closes it
         onClick={(e) => e.target === e.currentTarget && dialogRef.current?.close()}
-        className="m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-4xl overflow-y-auto rounded-2xl border border-border bg-surface p-0 text-foreground shadow-xl backdrop:bg-black/70"
+        className="m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-4xl overflow-y-auto rounded-xl border border-border bg-surface p-0 text-foreground shadow-xl backdrop:bg-black/70"
       >
         <div className="flex items-start justify-between gap-4 p-5 pb-0">
           <div>
-            <p className="font-mono text-xs font-medium tracking-widest text-primary-dark uppercase">
+            <p className="font-sans text-xs font-semibold tracking-[0.2em] text-accent-text uppercase">
               {eyebrow}
             </p>
             <h3 className="text-lg font-bold">{title}</h3>

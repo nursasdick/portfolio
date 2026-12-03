@@ -34,7 +34,7 @@ export function BlogPreview({
       <div className="mt-10 flex justify-center">
         <Link
           href={`/for/${profileSlug}/blog`}
-          className="inline-flex items-center gap-2 rounded-lg border border-primary px-5 py-3 font-semibold text-primary-dark transition hover:-translate-y-0.5 hover:bg-primary-tint"
+          className="inline-flex items-center gap-2 rounded-full border border-primary px-5 py-3 font-semibold text-primary-dark transition hover:-translate-y-0.5 hover:bg-primary-tint"
         >
           View all posts <ArrowRight className="size-4" aria-hidden />
         </Link>

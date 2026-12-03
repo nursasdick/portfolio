@@ -4,36 +4,69 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * BRAND COLORS: change them here, in one place.
- * Every pair below was checked for WCAG AA contrast (4.5:1 for normal text).
- * Ratios are noted next to each value so you can re-check if you edit them.
+ * BRAND COLORS ("Forest & Ember"): change them here, in one place.
+ * Every text pair was checked for WCAG AA contrast (4.5:1 for normal text,
+ * 3:1 for large text). Ratios are noted next to each value.
  */
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a; /* 17.85:1 on background */
-  --muted: #475569; /* secondary text, 7.58:1 on background */
+  --background: #fbf8f3; /* warm off-white */
+  --foreground: #1b2421; /* 15.01:1 on background */
+  --muted: #5a6661; /* secondary text: 5.65:1 on background, 5.33:1 on tint, 5.99:1 on surface */
   --surface: #ffffff; /* cards */
-  --border: #e2e8f0;
+  --border: #e6dfd3;
 
-  --primary: #19a7ce; /* brand: buttons, icons, borders, badges */
-  --primary-foreground: #0f172a; /* text ON primary, 6.34:1 (white would be 2.81:1, fails) */
-  --primary-dark: #0b7a99; /* links + small brand text on white, 4.93:1 */
-  --primary-tint: #edf8fb; /* 8% primary on white; primary-dark on it = 4.56:1 */
+  --primary: #1f4d45; /* forest green: buttons, icons, borders */
+  --primary-foreground: #ffffff; /* text ON primary, 9.52:1 */
+  --primary-dark: #1f4d45; /* links + small brand text, 8.99:1 on background */
+  --primary-tint: #eef3ef; /* soft green section background */
+
+  --accent: #e4572e; /* ember orange: lines, dots, large words only (3.48:1) */
+  --accent-text: #b23f19; /* small orange text: 5.48:1 on background, 5.17:1 on tint */
 }
 
 .dark {
-  --background: #0f172a; /* deep navy */
-  --foreground: #ffffff; /* 17.85:1 */
-  --muted: #94a3b8; /* 6.96:1 on background, 5.71:1 on surface */
-  --surface: #1e293b; /* cards */
-  --border: #334155;
+  --background: #101a17; /* deep green-black */
+  --foreground: #edf1ee; /* 15.58:1 */
+  --muted: #a4b2ac; /* 8.07:1 on background, 7.21:1 on surface, 6.87:1 on tint */
+  --surface: #172521;
+  --border: #29403a;
 
-  --primary: #19a7ce;
-  --primary-foreground: #0f172a; /* navy text on buttons, 6.34:1 */
-  /* #0B7A99 is only 3.62:1 on navy (fails), so links use the brand color in dark mode:
-     6.34:1 on background, 5.20:1 on surface, 5.54:1 on tint */
-  --primary-dark: #19a7ce;
-  --primary-tint: #10253a; /* 10% primary on navy */
+  --primary: #8fd1bf; /* light mint green */
+  --primary-foreground: #0f1f1b; /* 9.77:1 */
+  --primary-dark: #8fd1bf; /* 10.19:1 on background, 9.10:1 on surface */
+  --primary-tint: #152a25;
+
+  --accent: #f0784e;
+  --accent-text: #f39470; /* 7.85:1 on background, 7.01:1 on surface */
+}
+
+/* The deep green band (Services, footer): the same tokens, redefined inside it,
+   so every card, chip and text in it adapts on its own. */
+.band {
+  --background: #173a34;
+  --foreground: #f4efe6; /* 10.84:1 */
+  --muted: #b9c8c1; /* 7.15:1 on the band, 5.88:1 on its cards */
+  --surface: #1e4840;
+  --border: #2f5b52;
+  --primary: #f4efe6;
+  --primary-foreground: #173a34;
+  --primary-dark: #f29a74; /* links: 5.71:1 on the band, 4.69:1 on cards */
+  --primary-tint: #1e4840;
+  --accent-text: #f29a74;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+.dark .band {
+  --background: #0b2621;
+  --foreground: #edf1ee; /* 14.02:1 */
+  --muted: #a9bdb5; /* 8.10:1, 6.74:1 on cards */
+  --surface: #123530;
+  --border: #22483f;
+  --primary: #edf1ee;
+  --primary-foreground: #0b2621;
+  --primary-dark: #f39470; /* 5.88:1 on cards */
+  --primary-tint: #123530;
+  --accent-text: #f39470;
 }
 
 /* Expose the variables above as Tailwind classes: bg-primary, text-muted, border-border, etc. */
@@ -47,10 +80,13 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-dark: var(--primary-dark);
   --color-primary-tint: var(--primary-tint);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
 
   /* Font variables come from next/font in app/layout.tsx */
-  --font-sans: var(--font-jakarta);
-  --font-mono: var(--font-jetbrains);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-lora);
+  --font-mono: var(--font-dm-mono);
 }
 
 @layer base {
@@ -62,9 +98,16 @@
     @apply bg-background font-sans text-foreground antialiased;
   }
 
+  /* Headings use the serif everywhere (public site and admin), for one look */
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+  }
+
   /* Visible keyboard focus everywhere */
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary;
+    @apply outline-2 outline-offset-2 outline-accent;
   }
 }
 
@@ -266,37 +309,12 @@
   }
 }
 
-/* Experience timeline: a brand-color line "draws" down over the gray one as
-   the section scrolls into view. Without support, the gray line just shows. */
-.timeline-draw {
-  display: none;
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .timeline-draw {
-      display: block;
-      transform-origin: 50% 0;
-      animation: grow-y linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 55%;
-    }
-  }
-}
-
 @keyframes grow-x {
   from {
     transform: scaleX(0);
   }
   to {
     transform: scaleX(1);
-  }
-}
-@keyframes grow-y {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
   }
 }
 
