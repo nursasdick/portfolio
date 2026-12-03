@@ -1,0 +1,120 @@
+import { CalendarDays, Clock, Newspaper } from "lucide-react";
+import Image from "@/components/safe-image";
+import Link from "next/link";
+import { type BlogPost, formatPostDate, publishedDate, readingMinutes } from "@/lib/blog";
+
+// A blog post card: cover, category, title, excerpt, date and reading time.
+// `from` is the profile the visitor is on, so the article's back link returns
+// there. Covers were resized when uploaded, so they skip image optimization.
+
+export type PostSummary = Pick<
+  BlogPost,
+  "id" | "slug" | "title" | "excerpt" | "cover_url" | "cover_alt" | "category" | "featured"
+> & { date: string; minutes: number };
+
+/** Just what a card needs (kept small: the blog list sends these to the browser). */
+export const toSummary = (p: BlogPost): PostSummary => ({
+  id: p.id,
+  slug: p.slug,
+  title: p.title,
+  excerpt: p.excerpt,
+  cover_url: p.cover_url,
+  cover_alt: p.cover_alt,
+  category: p.category,
+  featured: p.featured,
+  date: publishedDate(p),
+  minutes: readingMinutes(p.content),
+});
+
+export const postHref = (slug: string, from: string | null) =>
+  `/blog/${slug}${from ? `?from=${encodeURIComponent(from)}` : ""}`;
+
+function Cover({ post, className, sizes }: { post: PostSummary; className: string; sizes: string }) {
+  return post.cover_url ? (
+    <div className={`relative overflow-hidden bg-primary-tint ${className}`}>
+      <Image
+        unoptimized
+        src={post.cover_url}
+        alt={post.cover_alt}
+        fill
+        sizes={sizes}
+        className="object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+    </div>
+  ) : (
+    <div className={`flex items-center justify-center bg-primary-tint text-primary-dark ${className}`}>
+      <Newspaper className="size-12 stroke-[1.5]" aria-hidden />
+    </div>
+  );
+}
+
+function Meta({ post }: { post: PostSummary }) {
+  return (
+    <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+      <span className="inline-flex items-center gap-1.5">
+        <CalendarDays className="size-4" aria-hidden />
+        <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <Clock className="size-4" aria-hidden />
+        {post.minutes} min read
+      </span>
+    </p>
+  );
+}
+
+const cardClass =
+  "group flex h-full overflow-hidden rounded-2xl border border-border bg-surface transition hover:-translate-y-1 hover:border-primary hover:shadow-lg hover:shadow-primary/10";
+
+export function PostCard({
+  post,
+  from,
+  headingLevel = 3,
+}: {
+  post: PostSummary;
+  from: string | null;
+  headingLevel?: 2 | 3;
+}) {
+  const H = headingLevel === 2 ? "h2" : "h3";
+  return (
+    <Link href={postHref(post.slug, from)} className={`${cardClass} flex-col`}>
+      <Cover post={post} className="aspect-video" sizes="(min-width: 768px) 50vw, 100vw" />
+      <div className="flex flex-1 flex-col p-5">
+        {post.category && (
+          <p className="font-mono text-xs font-medium tracking-widest text-primary-dark uppercase">
+            {post.category}
+          </p>
+        )}
+        <H className="mt-2 text-lg font-semibold text-balance">{post.title}</H>
+        {post.excerpt && <p className="mt-2 text-sm text-muted">{post.excerpt}</p>}
+        <div className="mt-auto pt-4">
+          <Meta post={post} />
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+/** The featured post: large, image on one side and text on the other (stacked on phones). */
+export function FeaturedPostCard({ post, from }: { post: PostSummary; from: string | null }) {
+  return (
+    <Link href={postHref(post.slug, from)} className={`${cardClass} flex-col md:flex-row`}>
+      <Cover
+        post={post}
+        className="aspect-video md:aspect-auto md:min-h-80 md:w-1/2"
+        sizes="(min-width: 768px) 50vw, 100vw"
+      />
+      <div className="flex flex-1 flex-col justify-center p-6 sm:p-8 md:w-1/2">
+        <p className="font-mono text-xs font-medium tracking-widest text-primary-dark uppercase">
+          Featured{post.category ? ` · ${post.category}` : ""}
+        </p>
+        <h2 className="mt-3 text-2xl font-bold tracking-tight text-balance sm:text-3xl">{post.title}</h2>
+        {post.excerpt && <p className="mt-3 text-muted">{post.excerpt}</p>}
+        <div className="mt-5">
+          <Meta post={post} />
+        </div>
+        <span className="mt-6 text-sm font-semibold text-primary-dark">Read the article →</span>
+      </div>
+    </Link>
+  );
+}
