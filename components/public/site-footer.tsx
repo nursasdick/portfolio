@@ -1,4 +1,5 @@
 import type { SiteSettings } from "@/lib/types";
+import { SiteCredit } from "./site-credit";
 
 // "use cache" captures the year once instead of reading the clock on every
 // request (Next.js requires a choice here; the year rarely changes).
@@ -41,6 +42,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
           </li>
         </ul>
       </div>
+      <SiteCredit />
     </footer>
   );
 }
