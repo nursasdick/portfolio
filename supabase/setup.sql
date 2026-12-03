@@ -2,9 +2,8 @@
 -- Portfolio database: EVERYTHING in one file (tables, security rules (RLS),
 -- storage buckets, and starting content).
 --
--- BEFORE RUNNING: replace CHANGE-ME@example.com (in the 2 insert lines below) with
--- his email. Only that account can log in to /admin, and
--- contact-form messages are sent there.
+-- The admin email (nursasdick7@gmail.com) is set in the 2 insert lines below.
+-- Only that account can log in to /admin, and contact-form messages are sent there.
 --
 -- HOW TO RUN: Supabase dashboard > SQL Editor > New query > paste this whole
 -- file > Run. Run it ONCE, on a fresh project.
@@ -32,8 +31,8 @@ create table private.admin (
   email text primary key
 );
 
--- admin email: CHANGE THIS to his email before running (the one he logs in to /admin with)
-insert into private.admin (email) values ('CHANGE-ME@example.com');
+-- admin email (the one he logs in to /admin with)
+insert into private.admin (email) values ('nursasdick7@gmail.com');
 
 -- True when the logged-in user's email is the admin email.
 -- "security definer" lets it read private.admin on the visitor's behalf.
@@ -1266,7 +1265,7 @@ insert into public.site_settings
 values (
   1,
   '[Your Name]',
-  'CHANGE-ME@example.com',
+  'nursasdick7@gmail.com',
   E'I''m a virtual assistant from the Philippines. I have a degree in Education and I''m a Licensed Professional Teacher (LPT), so I''m used to being careful, organised and clear when I explain things.\n\nI worked as an admin at J&T Express, and I now handle encoding and Xero data entry for a Shell franchise company. [Add a sentence about how you work with clients: hours, communication, reliability.]',
   '[]',
   'Open to new clients · Philippines (UTC+8)',
