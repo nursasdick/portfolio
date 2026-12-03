@@ -994,7 +994,6 @@ alter table public.site_settings
 
 -- Each profile can have its own About text, "How I work" values and
 -- availability badge. Empty (null) = the shared one from Site settings.
-begin;
 
 -- 1. The new per-profile columns (null = use Site settings)
 alter table public.focus_profiles
@@ -1002,7 +1001,6 @@ alter table public.focus_profiles
   add column availability_text text check (availability_text is null or char_length(availability_text) <= 150),
   add column work_values jsonb check (work_values is null or jsonb_typeof(work_values) = 'array');
 
-commit;
 
 
 -- #############################################################################
